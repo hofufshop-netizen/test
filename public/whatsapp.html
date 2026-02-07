@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إعداد واتساب - RIBH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --accent: #10b981;
+      --text: #e5e7eb;
+      --card: rgba(17, 25, 40, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    .qr {
+      height: 220px;
+      background: #111827;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    button {
+      background: var(--accent);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>ربط واتساب</h2>
+    <p>امسح رمز QR خلال 60 ثانية.</p>
+    <div class="qr" id="qr">QR</div>
+    <p id="status">غير متصل</p>
+    <button id="refresh">تحديث</button>
+  </div>
+
+  <script>
+    async function loadQr() {
+      const res = await fetch('/api/whatsapp/connect');
+      const data = await res.json();
+      document.getElementById('qr').textContent = data.qr || '—';
+      document.getElementById('status').textContent = data.status || 'غير متصل';
+    }
+    document.getElementById('refresh').addEventListener('click', loadQr);
+    loadQr();
+  </script>
+</body>
+</html>
