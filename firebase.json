@@ -1,0 +1,31 @@
+{
+  "functions": {
+    "source": "functions"
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": "api"
+      },
+      {
+        "source": "/webhooks/**",
+        "function": "api"
+      },
+      {
+        "source": "/webhook",
+        "function": "api"
+      },
+      {
+        "source": "/health",
+        "function": "api"
+      }
+    ]
+  }
+}

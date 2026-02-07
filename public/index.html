@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIBH - استرجاع السلات المتروكة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a;
+      --accent: #10b981;
+      --secondary: #6366f1;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: rgba(17, 25, 40, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 40px 10%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+    .hero {
+      padding: 60px 10%;
+      display: grid;
+      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .button {
+      background: var(--accent);
+      color: #02140f;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    section {
+      padding: 40px 10%;
+    }
+    .calculator input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+    }
+    footer {
+      padding: 40px 10%;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>RIBH</h2>
+    <nav>
+      <a href="#features">المميزات</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="/login.html">تسجيل الدخول</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="badge">واتساب أولاً • عربي أولاً</span>
+      <h1>استرجع السلات المتروكة بذكاء عبر واتساب والبريد والرسائل.</h1>
+      <p>RIBH يساعد متاجر سلة وشوبفاي في السعودية على تحويل السلات المهجورة إلى مبيعات بفضل عروض ذكية ورسائل مخصصة.</p>
+      <button class="button">ابدأ التجربة</button>
+    </div>
+    <div class="card">
+      <h3>حاسبة العائد</h3>
+      <div class="calculator">
+        <label>عدد السلات الشهري</label>
+        <input id="carts" type="number" value="300" />
+        <label>متوسط قيمة السلة (ر.س)</label>
+        <input id="cartValue" type="number" value="420" />
+        <label>نسبة الاسترجاع المتوقعة</label>
+        <input id="rate" type="number" value="15" />
+        <p id="roi">العائد المتوقع: 18,900 ر.س</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="grid">
+      <div class="card">
+        <h3>تسلسل استرجاع متعدد القنوات</h3>
+        <p>واتساب فوري + بريد بعد ساعة + عروض ذكية.</p>
+      </div>
+      <div class="card">
+        <h3>رسائل عربية مولدة بالذكاء</h3>
+        <p>نصوص مخصصة حسب العميل والموسم والوقت.</p>
+      </div>
+      <div class="card">
+        <h3>تحليلات لحظية</h3>
+        <p>تتبع الفتح والنقر والتحويل لكل قناة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="grid">
+      <div class="card">
+        <h3>Starter</h3>
+        <p>199 ر.س شهرياً</p>
+      </div>
+      <div class="card">
+        <h3>Growth</h3>
+        <p>399 ر.س شهرياً</p>
+      </div>
+      <div class="card">
+        <h3>Enterprise</h3>
+        <p>10,000 ر.س</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h3>الأسئلة الشائعة</h3>
+      <p>هل أحتاج رقم واتساب جديد؟ لا، تربط رقمك الحالي عبر QR.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 RIBH. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script>
+    function updateRoi() {
+      const carts = Number(document.getElementById('carts').value || 0);
+      const cartValue = Number(document.getElementById('cartValue').value || 0);
+      const rate = Number(document.getElementById('rate').value || 0) / 100;
+      const value = Math.round(carts * cartValue * rate);
+      document.getElementById('roi').textContent = `العائد المتوقع: ${value.toLocaleString()} ر.س`;
+    }
+
+    ['carts', 'cartValue', 'rate'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateRoi);
+    });
+    updateRoi();
+  </script>
+</body>
+</html>

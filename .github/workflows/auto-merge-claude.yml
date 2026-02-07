@@ -1,0 +1,13 @@
+name: Auto-merge claude branches
+
+on:
+  push:
+    branches:
+      - "claude/**"
+
+jobs:
+  auto_merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Auto-merge placeholder"
